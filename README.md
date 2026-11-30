@@ -1,5 +1,17 @@
 # HITL School content engine (v1)
 
+## Quick guide: create and review a post
+1. Open **Claude Desktop → Code** (or claude.ai/code).
+2. Select the repo **sidd51/hitl-content-engine** (cloud environment).
+3. Type: **Make a HITL School post about <your topic>**. No topic in mind? Type **Suggest topics**.
+4. Wait a few minutes. Claude finds sources, writes 3 options and fact-checks them.
+5. Read the **recommended post** and the **other options** in the chat. Every fact links to its source.
+6. Choose in the pick-list: **Approve**, **Use option A/B/C**, or **Reject**. Or type your edits (e.g. "use B but make it shorter").
+7. Copy the final post and post it yourself. Claude never posts.
+
+Your edits and choices are saved automatically and used for the next post.
+Full claim-by-claim check for any run: `runs/<date-topic>/04-review-packet.md`.
+
 A workflow of Claude Skills that finds reliable sources on a topic, turns them into post options, fact-checks them, and hands one post to a human reviewer with every claim linked to its source. Reviewer edits are saved as rules that improve the next post.
 
 ## How it works
