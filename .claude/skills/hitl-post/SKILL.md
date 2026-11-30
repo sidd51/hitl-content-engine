@@ -34,6 +34,14 @@ description: Orchestrator for the HITL School social media workflow. Runs topic-
    - Then run `feedback-learner` automatically and show its short report.
 6. Tell the reviewer the post is ready to copy and paste (and give the first comment if a rule asks for one). Never post it yourself.
 7. Optional, if the user asks: copy the review packet into a Google Doc for a reviewer who isn't in Claude Code.
+8. **Save to GitHub** (always, as the last step, including stopped or rejected runs, so the record is kept):
+   1. `git pull --rebase origin main` (picks up rules saved by other people since this session started)
+   2. `git add runs/ feedback/` (only these. Don't commit other files unless the user asked for that change)
+   3. `git commit -m "Post run <run-id>: <status>; feedback rules updated"`
+   4. `git push origin HEAD:main`
+   5. If pushing to main is refused: push to a branch named `run/<run-id>`, open a pull request with `gh pr create` (or tell the user the branch name if `gh` isn't available), and tell the reviewer: "Merge this PR so the next post uses the new rules."
+   6. If the pull shows a conflict in `feedback/rules.md` or `post-history.md`: keep both sides' entries (they're lists), then continue. Never delete another run's rules.
+   7. Tell the user in one line that it was saved and where.
 
 ## Never
 - Post anything to social media. v1 ends at "ready for approval".
