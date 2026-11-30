@@ -35,3 +35,7 @@ None. No page was read, so per policy no source can be listed.
 ## If INSUFFICIENT EVIDENCE
 - Missing: every claim. The cause is the environment, not the topic: the session's network allows package registries only, so no web page can be opened.
 - Suggested next step: allow these hosts in the cloud environment's network settings (or start a session on an environment that allows them), then re-run source-scout on this brief: arxiv.org, docs.aws.amazon.com, work.turing.com, news.bloomberglaw.com, encord.com, www.mordorintelligence.com, techcrunch.com, www.technologyreview.com.
+
+## Retry (2026-11-30, after the user changed network settings)
+- The saved environment now shows unrestricted network access, but this running session still can't resolve any host (arxiv.org, docs.aws.amazon.com, work.turing.com, news.bloomberglaw.com, encord.com, www.mordorintelligence.com: ENOTFOUND). STATUS unchanged: INSUFFICIENT EVIDENCE.
+- Next step: start a new session on this environment and re-run source-scout on `01-brief.md`.
