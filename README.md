@@ -14,6 +14,13 @@ Full claim-by-claim check for any run: `runs/<date-topic>/04-review-packet.md`.
 
 A workflow of Claude Skills that finds reliable sources on a topic, turns them into post options, fact-checks them, and hands one post to a human reviewer with every claim linked to its source. Reviewer edits are saved as rules that improve the next post.
 
+## Daily automation (Pro-friendly)
+- **Content Board** (Google Sheet, see `config/board.md`) is the manager's control panel: pick an option, add edits, tick platforms and slides, approve.
+- **morning-run** (weekdays): drafts today's Calendar slot, adds 3 checked options to the Board.
+- **evening-run** (daily): reads the Board and does what the manager chose: platform versions (`platform-adapter`), Google Slides (`slide-designer`), learning (`feedback-learner`).
+- **content-planner**: keeps 2 weeks planned with a balanced pillar mix.
+- Default model is Sonnet (`.claude/settings.json`) to fit the Pro plan. Posting stays manual for now.
+
 ## How it works
 
 ```

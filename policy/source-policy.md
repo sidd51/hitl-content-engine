@@ -36,3 +36,8 @@ Do these in order. Stop at the first that works and record which one you used in
 - Cite a source you didn't open and read.
 - Cite a search-result snippet as if it were the page.
 - Round, convert or combine numbers in a way the source doesn't.
+
+## Trusted sites (search these first; saves usage)
+- Tier A: company blogs and press pages (Scale AI, micro1, Encord, Labelbox, Appen, Surge AI), arXiv, government statistics.
+- Tier B: TechCrunch, MIT Technology Review, Reuters, The Verge, The Robot Report, Rest of World, IEEE Spectrum.
+Add a site here when it has been reliable in 3 runs; remove one that gave a wrong or changed number.
