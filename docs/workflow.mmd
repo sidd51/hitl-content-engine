@@ -1,0 +1,45 @@
+flowchart TD
+  subgraph PLAN["Every two weeks"]
+    P["The content-planner skill fills the next two weeks of the Calendar tab, balancing industry news, skill breakdowns, career advice and community posts so that no pillar appears two days in a row. It uses about 150 thousand tokens."]
+  end
+
+  subgraph MORNING["Every weekday at 7:30 in the morning (India time), the morning run starts automatically"]
+    M1["Claude reads today's row in the Calendar tab to find the pillar, the format and the topic idea. This uses about 30 thousand tokens."]
+    M2["The topic-brief skill decides who the post is for, which angle to take and which facts the post has to prove. This uses about 60 thousand tokens."]
+    M3["The source-scout skill searches the web, opens at most six pages, grades how trustworthy each one is and copies the exact sentences that support each fact. This is the most expensive step and uses about 500 to 700 thousand tokens."]
+    G1{"Did source-scout find enough reliable evidence to support every key fact?"}
+    S1["The run stops, marks the row as Stopped on the Board and explains why, instead of publishing a weak or wrong post."]
+    M4["The post-drafter skill writes three different post options from the same evidence: a news post, a carousel and a post in the audience's own words. This uses about 120 thousand tokens."]
+    M5["The post-verifier skill checks every claim in all three options against its source, fixes anything wrong or off-brand, scores the options and recommends one. This uses about 200 thousand tokens."]
+    M6["Claude adds the three checked options, the sources and the recommendation to the Board as a new row with the status Pick one, then saves the run to GitHub. This uses about 50 thousand tokens."]
+  end
+
+  subgraph MANAGER["During the day, the manager reviews in the Google Sheet and uses no tokens"]
+    H1["The manager reads the three options, picks the recommended one, option A, B or C, or rejects them all, and can write edits or notes."]
+    H2["The manager chooses which platforms the post should go to and ticks Make slides if a carousel image is needed."]
+  end
+
+  subgraph EVENING["Every weekday at 6:30 in the evening (India time), the evening run starts automatically"]
+    E1["Claude reads the Board to see what the manager chose. If nothing has changed, the run stops here after about 30 to 40 thousand tokens."]
+    E2["The platform-adapter skill rewrites the chosen post for LinkedIn, X, Instagram and Discord using only the same verified facts, then checks each version again. This uses about 150 to 250 thousand tokens."]
+    G2{"Did the manager tick Make slides for this post?"}
+    E3["The slide-designer skill builds an editable Google Slides deck, which the manager can change directly in Google Slides. This uses about 250 to 400 thousand tokens."]
+    E4["The feedback-learner skill compares the manager's choice and edits with what Claude wrote and saves them as rules that the next posts will follow. This uses about 80 thousand tokens."]
+    E5["Claude writes the platform versions and the slides link to the Board, sets the status to Ready for final approval and saves everything to GitHub. This uses about 40 thousand tokens."]
+  end
+
+  subgraph FINAL["Final approval and posting"]
+    F1["The manager checks the platform versions and slides, edits them if needed and sets Final approval to Approve to post."]
+    F2["The manager copies the approved post and publishes it. Automatic posting through Buffer or Zapier is planned for later."]
+  end
+
+  P --> M1
+  M1 --> M2 --> M3 --> G1
+  G1 -- "No" --> S1
+  G1 -- "Yes" --> M4 --> M5 --> M6
+  M6 --> H1 --> H2 --> E1
+  E1 --> E2 --> G2
+  G2 -- "Yes" --> E3 --> E4
+  G2 -- "No" --> E4
+  E4 --> E5 --> F1 --> F2
+  F2 -. "The learned rules improve the next morning's drafts." .-> M2
