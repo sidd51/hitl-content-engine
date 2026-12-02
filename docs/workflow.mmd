@@ -1,36 +1,36 @@
 flowchart TD
   subgraph PLAN["Every two weeks"]
-    P["The content-planner skill fills the next two weeks of the Calendar tab, balancing industry news, skill breakdowns, career advice and community posts so that no pillar appears two days in a row. It uses about 150 thousand tokens."]
+    P["<b style='color:#5b21b6;font-size:16px'>📅 Plan the next two weeks</b><br/>The content-planner skill fills the next two weeks of the Calendar tab, balancing industry news, skill breakdowns, career advice and community posts so that no pillar appears two days in a row. It uses about 150 thousand tokens."]
   end
 
   subgraph MORNING["Every weekday at 7:30 in the morning (India time), the morning run starts automatically"]
-    M1["Claude reads today's row in the Calendar tab to find the pillar, the format and the topic idea. This uses about 30 thousand tokens."]
-    M2["The topic-brief skill decides who the post is for, which angle to take and which facts the post has to prove. This uses about 60 thousand tokens."]
-    M3["The source-scout skill searches the web, opens at most six pages, grades how trustworthy each one is and copies the exact sentences that support each fact. This is the most expensive step and uses about 500 to 700 thousand tokens."]
-    G1{"Did source-scout find enough reliable evidence to support every key fact?"}
-    S1["The run stops, marks the row as Stopped on the Board and explains why, instead of publishing a weak or wrong post."]
-    M4["The post-drafter skill writes three different post options from the same evidence: a news post, a carousel and a post in the audience's own words. This uses about 120 thousand tokens."]
-    M5["The post-verifier skill checks every claim in all three options against its source, fixes anything wrong or off-brand, scores the options and recommends one. This uses about 200 thousand tokens."]
-    M6["Claude adds the three checked options, the sources and the recommendation to the Board as a new row with the status Pick one, then saves the run to GitHub. This uses about 50 thousand tokens."]
+    M1["<b style='color:#1d4ed8;font-size:16px'>📖 Read today's plan</b><br/>Claude reads today's row in the Calendar tab to find the pillar, the format and the topic idea. This uses about 30 thousand tokens."]
+    M2["<b style='color:#1d4ed8;font-size:16px'>🎯 Write the brief</b><br/>The topic-brief skill decides who the post is for, which angle to take and which facts the post has to prove. This uses about 60 thousand tokens."]
+    M3["<b style='color:#c2410c;font-size:16px'>🔎 Find and grade sources</b><br/>The source-scout skill searches the web, opens at most six pages, grades how trustworthy each one is and copies the exact sentences that support each fact. This is the most expensive step and uses about 500 to 700 thousand tokens."]
+    G1{"<b style='color:#b45309;font-size:16px'>⚖️ Evidence check</b><br/>Did source-scout find enough reliable evidence to support every key fact?"}
+    S1["<b style='color:#b91c1c;font-size:16px'>⛔ Stop safely</b><br/>The run stops, marks the row as Stopped on the Board and explains why, instead of publishing a weak or wrong post."]
+    M4["<b style='color:#1d4ed8;font-size:16px'>✍️ Draft three options</b><br/>The post-drafter skill writes three different post options from the same evidence: a news post, a carousel and a post in the audience's own words. This uses about 120 thousand tokens."]
+    M5["<b style='color:#1d4ed8;font-size:16px'>✅ Fact-check and choose</b><br/>The post-verifier skill checks every claim in all three options against its source, fixes anything wrong or off-brand, scores the options and recommends one. This uses about 200 thousand tokens."]
+    M6["<b style='color:#1d4ed8;font-size:16px'>📋 Send to the Board</b><br/>Claude adds the three checked options, the sources and the recommendation to the Board as a new row with the status Pick one, then saves the run to GitHub. This uses about 50 thousand tokens."]
   end
 
   subgraph MANAGER["During the day, the manager reviews in the Google Sheet and uses no tokens"]
-    H1["The manager reads the three options, picks the recommended one, option A, B or C, or rejects them all, and can write edits or notes."]
-    H2["The manager chooses which platforms the post should go to and ticks Make slides if a carousel image is needed."]
+    H1["<b style='color:#15803d;font-size:16px'>👆 Manager picks a post</b><br/>The manager reads the three options, picks the recommended one, option A, B or C, or rejects them all, and can write edits or notes."]
+    H2["<b style='color:#15803d;font-size:16px'>📱 Manager picks platforms</b><br/>The manager chooses which platforms the post should go to and ticks Make slides if a carousel image is needed."]
   end
 
   subgraph EVENING["Every weekday at 6:30 in the evening (India time), the evening run starts automatically"]
-    E1["Claude reads the Board to see what the manager chose. If nothing has changed, the run stops here after about 30 to 40 thousand tokens."]
-    E2["The platform-adapter skill rewrites the chosen post for LinkedIn, X, Instagram and Discord using only the same verified facts, then checks each version again. This uses about 150 to 250 thousand tokens."]
-    G2{"Did the manager tick Make slides for this post?"}
-    E3["The slide-designer skill builds an editable Google Slides deck, which the manager can change directly in Google Slides. This uses about 250 to 400 thousand tokens."]
-    E4["The feedback-learner skill compares the manager's choice and edits with what Claude wrote and saves them as rules that the next posts will follow. This uses about 80 thousand tokens."]
-    E5["Claude writes the platform versions and the slides link to the Board, sets the status to Ready for final approval and saves everything to GitHub. This uses about 40 thousand tokens."]
+    E1["<b style='color:#7e22ce;font-size:16px'>👀 Check the manager's choices</b><br/>Claude reads the Board to see what the manager chose. If nothing has changed, the run stops here after about 30 to 40 thousand tokens."]
+    E2["<b style='color:#7e22ce;font-size:16px'>🔁 Adapt for each platform</b><br/>The platform-adapter skill rewrites the chosen post for LinkedIn, X, Instagram and Discord using only the same verified facts, then checks each version again. This uses about 150 to 250 thousand tokens."]
+    G2{"<b style='color:#b45309;font-size:16px'>🖼️ Slides needed?</b><br/>Did the manager tick Make slides for this post?"}
+    E3["<b style='color:#be185d;font-size:16px'>🎨 Design the slides</b><br/>The slide-designer skill builds an editable Google Slides deck, which the manager can change directly in Google Slides. This uses about 250 to 400 thousand tokens."]
+    E4["<b style='color:#7e22ce;font-size:16px'>🧠 Learn from the edits</b><br/>The feedback-learner skill compares the manager's choice and edits with what Claude wrote and saves them as rules that the next posts will follow. This uses about 80 thousand tokens."]
+    E5["<b style='color:#7e22ce;font-size:16px'>📋 Update the Board</b><br/>Claude writes the platform versions and the slides link to the Board, sets the status to Ready for final approval and saves everything to GitHub. This uses about 40 thousand tokens."]
   end
 
   subgraph FINAL["Final approval and posting"]
-    F1["The manager checks the platform versions and slides, edits them if needed and sets Final approval to Approve to post."]
-    F2["The manager copies the approved post and publishes it. Automatic posting through Buffer or Zapier is planned for later."]
+    F1["<b style='color:#15803d;font-size:16px'>👍 Final approval</b><br/>The manager checks the platform versions and slides, edits them if needed and sets Final approval to Approve to post."]
+    F2["<b style='color:#15803d;font-size:16px'>🚀 Publish</b><br/>The manager copies the approved post and publishes it. Automatic posting through Buffer or Zapier is planned for later."]
   end
 
   P --> M1
@@ -43,3 +43,20 @@ flowchart TD
   G2 -- "No" --> E4
   E4 --> E5 --> F1 --> F2
   F2 -. "The learned rules improve the next morning's drafts." .-> M2
+
+  classDef plan fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#1f2937
+  classDef morning fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1f2937
+  classDef heavy fill:#ffedd5,stroke:#ea580c,stroke-width:3px,color:#1f2937
+  classDef decision fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#1f2937
+  classDef stop fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#1f2937
+  classDef human fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#1f2937
+  classDef evening fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#1f2937
+  classDef slides fill:#fce7f3,stroke:#db2777,stroke-width:2px,stroke-dasharray:6 4,color:#1f2937
+  class P plan
+  class M1,M2,M4,M5,M6 morning
+  class M3 heavy
+  class G1,G2 decision
+  class S1 stop
+  class H1,H2,F1,F2 human
+  class E1,E2,E4,E5 evening
+  class E3 slides
