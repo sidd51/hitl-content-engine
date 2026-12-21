@@ -1,0 +1,4 @@
+# Verification log: 2026-12-21-datology-raise-mercor-pause
+Fix round (one): removed "not a hiring plan" (unsupported), "only limited parts" -> "limited parts" (source wording), "data handling" (overreach), "reviewers and clients notice" (unsupported), "rare in AI data work" -> "can be hard to find" (opinion), "money for data curation by software" -> "funds a company that curates data". Changed Option C hook because "Sometimes there is nothing to work on for weeks" was used on 2026-11-30 (<30 days).
+All three options: 0 Unsupported claims after fix. Hard rules 1-7 pass. R1/R2 pass. Scores: A 4.00, B 3.75, C 4.15 (see packet).
+Claim tables: Option C in packet section 2. Options A and B reuse the same claims (Datology $100M/$1B 7 Dec [S1,S2]; Bain/NEA co-lead [S1]; software description [S2]; "automated pipelines configured by their team" [S1]; Mercor pause statement and "limited parts" [S3]), all Supported.
